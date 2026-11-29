@@ -9,7 +9,7 @@ Documentation site for LogicCuteGuy's Unity and VRChat packages, published at [d
 | [LogicCuteGuy Help Tools](https://github.com/LogicCuteGuy/UnityHelpTools) | `1.0.1` | [Overview](https://docs.logiccuteguy.com/unity-vrc/helptools/intro) |
 | [LCGUdonSharp](https://github.com/LogicCuteGuy/LCGUdonSharp) | `0.5.0` | [Overview](https://docs.logiccuteguy.com/unity-vrc/lcgudonsharp/intro) |
 | [DigHoleIt](https://github.com/LogicCuteGuy/DigHoleIt) | `0.7.2` | [Overview](https://docs.logiccuteguy.com/unity-vrc/digholeit/intro) |
-| [BlendProperty](https://github.com/LogicCuteGuy/BlendProperty) | `0.2.2` | [Overview](https://docs.logiccuteguy.com/unity-vrc/blendproperty/intro) |
+| [BlendProperty](https://github.com/LogicCuteGuy/BlendProperty) | `0.3.0` | [Overview](https://docs.logiccuteguy.com/unity-vrc/blendproperty/intro) |
 | [WASM2HLSL](https://github.com/LogicCuteGuy/WASM2HLSL) | `0.2.2` | [Overview](https://docs.logiccuteguy.com/unity-vrc/wasm2hlsl/intro) |
 | [UIHUD](https://github.com/LogicCuteGuy/UIHUD) | `0.2.0` | [Overview](https://docs.logiccuteguy.com/unity-vrc/uihud/intro) |
 | [LCG Localization](https://github.com/LogicCuteGuy/LCGLocalization) | `0.1.0` | [Overview](https://docs.logiccuteguy.com/unity-vrc/lcglocalization/intro) |
@@ -32,7 +32,7 @@ DigHoleIt 0.7.0 adds Dig Pen prefabs, runtime tree/detail planting and erasing (
 
 DigHoleIt **0.7.2** supports stock UdonSharp (LCGUdonSharp is now optional) and is available through VPM and GitHub. See the [installation guide](https://docs.logiccuteguy.com/unity-vrc/digholeit/getting-started) for pinned Git/ZIP installation.
 
-BlendProperty **0.2.2** fixes the picture-tip footprint and Udon sync modes; its docs now target stock UdonSharp. See the [guide](https://docs.logiccuteguy.com/unity-vrc/blendproperty/intro).
+BlendProperty **0.3.0** adds optional VRC Light Volumes lighting to the lit Blend shaders and a Unity Particle System → Blend Property Particles converter. See the [guide](https://docs.logiccuteguy.com/unity-vrc/blendproperty/intro).
 
 WASM2HLSL **0.2.2** supports stock UdonSharp and relaxes the Worlds SDK dependency to `3.x.x` (`>=3.10.5`). Since 0.2.0 it reads big constant tables from a texture: `.rodata` of 1 KB or more no longer counts toward the 64000-byte memory limit, lifting the size limit for bigger modules. `.wasm` WebAssembly modules are translated to HLSL in the editor and executed once per pixel from UdonSharp via Blit + async GPU readback. 0.2.2 supports stock UdonSharp; LCGUdonSharp is optional. See the [overview](https://docs.logiccuteguy.com/unity-vrc/wasm2hlsl/intro) and [getting started](https://docs.logiccuteguy.com/unity-vrc/wasm2hlsl/getting-started) guide.
 
