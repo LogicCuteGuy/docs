@@ -81,7 +81,7 @@ UdonSharp 向けのテキストとアセットのローカライズです。Unit
 
 [概要](./lcglocalization/intro.md)
 
-### [ClientSim Net](./clientsimnet/intro.md) — `com.logiccuteguy.clientnetsim` v0.1.2
+### [ClientSim Net](./clientsimnet/intro.md) — `com.logiccuteguy.clientnetsim` v0.1.3
 
 VRChat の ClientSim 向けマルチプレイヤーネットワークシミュレーターです。自分のワールドのコピーを持つリモートのパペットプレイヤー、遅延/ジッター/ロス、実際の同期変数とイベントの配信、所有権、途中参加、ピックアップ、ネットワークデバッガーを備えます。アップロード前に、1 つのエディターでネットワークの不具合を見つけられます。
 

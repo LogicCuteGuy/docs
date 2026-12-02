@@ -81,7 +81,7 @@ UIHUD **0.2.0** แก้พฤติกรรมของเมนูและ 
 
 [ภาพรวม](./lcglocalization/intro.md)
 
-### [ClientSim Net](./clientsimnet/intro.md) — `com.logiccuteguy.clientnetsim` v0.1.2
+### [ClientSim Net](./clientsimnet/intro.md) — `com.logiccuteguy.clientnetsim` v0.1.3
 
 ตัวจำลอง network แบบหลายผู้เล่นสำหรับ ClientSim ของ VRChat: ผู้เล่น remote แบบ puppet ที่มีสำเนา world ของตัวเอง, latency/jitter/loss, การส่งตัวแปร sync และ event จริง, ownership, late join, pickup และ network debugger ช่วยจับบั๊ก networking ใน editor ตัวเดียวก่อน upload
 

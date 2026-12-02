@@ -4,15 +4,17 @@ sidebar_position: 1
 
 # ClientSim Net
 
-> เวอร์ชันเอกสาร: **0.1.2** · [บันทึกประจำรุ่น](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.2)
+> เวอร์ชันเอกสาร: **0.1.3** · [บันทึกประจำรุ่น](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.3)
 
 **ClientSim Net** (`com.logiccuteguy.clientnetsim`) คือตัวจำลอง network แบบหลายผู้เล่นสำหรับ ClientSim ของ VRChat ClientSim เดิมไม่มี latency ไม่มี `OnDeserialization` และรัน event แบบ `Owner`/`Others` บนเครื่องตัวเอง บั๊ก networking ส่วนใหญ่จึงซ่อนอยู่จนกว่าจะ upload ClientSim Net เพิ่มผู้เล่น remote แบบหุ่น (puppet) เข้ามาใน Unity editor ตัวเดียว ให้ทดสอบใน Play mode ได้
 
 [![world ตัวอย่างที่มีสถานีพร้อมป้ายหนึ่งจุดต่อหนึ่งกรณีใช้งาน networking](/img/clientsimnet/showcase.png)](/img/clientsimnet/showcase.png)
 
-## สิ่งใหม่ใน 0.1.2
+## สิ่งใหม่ใน 0.1.3
 
-ตอนนี้ world ของผู้เล่น remote แต่ละคนมี PlayerObject ของผู้เล่นทุกคนเป็นสำเนาของตัวเอง state ที่ sync, network event, interact และ `Networking.FindComponentInPlayerObjects` ทำงานบน client ของผู้เล่นคนนั้นเอง จึงทดสอบ flow แบบ "คุณ → Bob" ได้โดยไม่ต้องต่อสายอะไรใหม่ (คลิกการ์ดของ Bob จะส่ง event แบบ `Owner` ไปหา Bob แล้ว Bob ตรวจสอบและเขียนค่า) object ที่มี network ซึ่งอยู่ที่ root ของ scene เช่น template ของ PlayerObject ระดับ root ก็ถูกคัดลอกเข้าทุก world ด้วย
+แก้ไข: เมื่อ Udon ของ puppet เรียก `VRCPlayerApi.Immobilize` กับตัวเอง (เช่นตอนตรึงผู้เล่นตอนเริ่มรอบ) จะไม่เกิด exception อีกแล้ว เดิม ClientSim โยน exception กับผู้เล่นที่ไม่ใช่ local ทำให้ UdonBehaviour ของ puppet นั้นหยุดทำงานถาวร และทดสอบสิ่งที่มันส่งหลังจากนั้นไม่ได้ ตอนนี้คำสั่งนี้ไม่ทำอะไรบนสำเนา world ของ puppet เหมือน Player API อื่น
+
+0.1.2: ตอนนี้ world ของผู้เล่น remote แต่ละคนมี PlayerObject ของผู้เล่นทุกคนเป็นสำเนาของตัวเอง state ที่ sync, network event, interact และ `Networking.FindComponentInPlayerObjects` ทำงานบน client ของผู้เล่นคนนั้นเอง จึงทดสอบ flow แบบ "คุณ → Bob" ได้โดยไม่ต้องต่อสายอะไรใหม่ (คลิกการ์ดของ Bob จะส่ง event แบบ `Owner` ไปหา Bob แล้ว Bob ตรวจสอบและเขียนค่า) object ที่มี network ซึ่งอยู่ที่ root ของ scene เช่น template ของ PlayerObject ระดับ root ก็ถูกคัดลอกเข้าทุก world ด้วย
 
 0.1.1: world ของผู้เล่นทุกคนแสดงผู้เล่นคนอื่น (รวมคุณ) เป็น capsule ติดชื่อ ณ ตำแหน่งบน client ของคนนั้น ตอนดูมุมมองของ puppet จึงเห็นว่าใครอยู่ตรงไหน capsule เป็นแค่ภาพ ไม่มี collider และไม่มี latency
 
@@ -43,7 +45,7 @@ MIT
 
 1. [เพิ่ม repository VPM ของ LogicCuteGuy](https://vpm.logiccuteguy.com/) เข้า VCC/ALCOM หรือเพิ่ม `https://vpm.logiccuteguy.com/index.json` เอง ถ้าเพิ่มไว้แล้วให้ refresh รายการ
 2. เปิด **Manage Project** ของโปรเจกต์ Unity
-3. หา **ClientSim Net** (`com.logiccuteguy.clientnetsim`) แล้วเพิ่ม **0.1.2**
+3. หา **ClientSim Net** (`com.logiccuteguy.clientnetsim`) แล้วเพิ่ม **0.1.3**
 4. เปิดโปรเจกต์ใน Unity และรอให้ import แพ็กเกจ
 
 ### Unity Package Manager / ติดตั้งเอง
@@ -51,10 +53,10 @@ MIT
 ใน **Window > Package Manager > + > Add package from git URL** ให้ใส่:
 
 ```text
-https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.2
+https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.3
 ```
 
-เลือก**วิธีติดตั้งเพียงวิธีเดียวต่อโปรเจกต์** เพื่อไม่ให้มีสำเนาซ้ำ ห้ามใช้ **Source code (zip)** อัตโนมัติของ GitHub ให้ใช้ไฟล์ `com.logiccuteguy.clientnetsim-0.1.2.zip` จาก release
+เลือก**วิธีติดตั้งเพียงวิธีเดียวต่อโปรเจกต์** เพื่อไม่ให้มีสำเนาซ้ำ ห้ามใช้ **Source code (zip)** อัตโนมัติของ GitHub ให้ใช้ไฟล์ `com.logiccuteguy.clientnetsim-0.1.3.zip` จาก release
 
 ## เริ่มต้นใช้งาน
 

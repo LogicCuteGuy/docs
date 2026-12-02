@@ -4,15 +4,17 @@ sidebar_position: 1
 
 # ClientSim Net
 
-> ドキュメントバージョン: **0.1.2** · [リリースノート](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.2)
+> ドキュメントバージョン: **0.1.3** · [リリースノート](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.3)
 
 **ClientSim Net**（`com.logiccuteguy.clientnetsim`）は、VRChat の ClientSim 向けマルチプレイヤーネットワークシミュレーターです。標準の ClientSim には遅延も `OnDeserialization` もなく、`Owner`/`Others` イベントはローカルで実行されます。そのため、ネットワークの不具合の多くはアップロードするまで見つかりません。ClientSim Net は 1 つの Unity エディターにリモートのパペットプレイヤーを追加し、Play モードでテストできるようにします。
 
 [![ネットワークの用途ごとに看板付きのステーションを置いたショーケースワールド](/img/clientsimnet/showcase.png)](/img/clientsimnet/showcase.png)
 
-## 0.1.2 の新機能
+## 0.1.3 の新機能
 
-各リモートプレイヤーのワールドが、全プレイヤーの PlayerObject のコピーを個別に持つようになりました。同期状態、ネットワークイベント、インタラクト、`Networking.FindComponentInPlayerObjects` はそのプレイヤー自身のクライアントで実行されます。そのため「あなた → Bob」の流れ（Bob のカードをクリックすると Bob に `Owner` イベントが送られ、Bob が検証して書き込む）を、配線を変えずにテストできます。シーンのルートにあるネットワークオブジェクト（ルートに置いた PlayerObject テンプレートなど）も、すべてのワールドにコピーされます。
+修正: パペット自身の Udon が `VRCPlayerApi.Immobilize` を呼んでも（ラウンド開始時の固定など）例外が出なくなりました。ClientSim はローカル以外のプレイヤーに対して例外を投げるため、そのパペットの UdonBehaviour が停止し、その後に送るものをテストできませんでした。現在は他の Player API と同じく、パペットのワールドのコピーでは何もしません。
+
+0.1.2: 各リモートプレイヤーのワールドが、全プレイヤーの PlayerObject のコピーを個別に持つようになりました。同期状態、ネットワークイベント、インタラクト、`Networking.FindComponentInPlayerObjects` はそのプレイヤー自身のクライアントで実行されます。そのため「あなた → Bob」の流れ（Bob のカードをクリックすると Bob に `Owner` イベントが送られ、Bob が検証して書き込む）を、配線を変えずにテストできます。シーンのルートにあるネットワークオブジェクト（ルートに置いた PlayerObject テンプレートなど）も、すべてのワールドにコピーされます。
 
 0.1.1: すべてのプレイヤーのワールドに、他のプレイヤー（あなたを含む）が名前付きのカプセルとして、本人のクライアント上の位置に表示されます。パペットの視点で、誰がどこにいるかを確認できます。カプセルは見た目だけで、コライダーも遅延もありません。
 
@@ -43,7 +45,7 @@ MIT。
 
 1. VCC/ALCOM に [LogicCuteGuy の VPM リポジトリを追加](https://vpm.logiccuteguy.com/)するか、`https://vpm.logiccuteguy.com/index.json` を手動で追加します。追加済みの場合はリストを更新します。
 2. Unity プロジェクトの **Manage Project** を開きます。
-3. **ClientSim Net**（`com.logiccuteguy.clientnetsim`）を探して **0.1.2** を追加します。
+3. **ClientSim Net**（`com.logiccuteguy.clientnetsim`）を探して **0.1.3** を追加します。
 4. Unity でプロジェクトを開き、パッケージのインポートを待ちます。
 
 ### Unity Package Manager / 手動
@@ -51,10 +53,10 @@ MIT。
 **Window > Package Manager > + > Add package from git URL** に次を入力します。
 
 ```text
-https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.2
+https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.3
 ```
 
-コピーの重複を避けるため、**インストール方法はプロジェクトごとに 1 つ**にしてください。GitHub が自動生成する **Source code (zip)** は使わず、リリースの `com.logiccuteguy.clientnetsim-0.1.2.zip` を使います。
+コピーの重複を避けるため、**インストール方法はプロジェクトごとに 1 つ**にしてください。GitHub が自動生成する **Source code (zip)** は使わず、リリースの `com.logiccuteguy.clientnetsim-0.1.3.zip` を使います。
 
 ## クイックスタート
 

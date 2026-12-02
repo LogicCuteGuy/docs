@@ -15,7 +15,7 @@ sidebar_position: 2
 | `com.logiccuteguy.wasm2hlsl` | WASM2HLSL for UdonSharp | `0.2.2` | 2022.3 | `.wasm` WebAssembly カーネルを HLSL シェーダーとして GPU 上で実行し、UdonSharp から async GPU readback で読む |
 | `com.logiccuteguy.uihud` | UIHUD | `0.2.0` | 2022.3 | VRChat ワールドとスタンドアロン Unity ゲーム向けの HUD、スライドインメニュー、UI ウィジェット。VR、デスクトップ、モバイルに対応 |
 | `com.logiccuteguy.lcglocalization` | LCG Localization | `0.1.0` | 2022.3 | Unity Localization のテーブルを Udon にベイクする、UdonSharp 向けのテキストとアセットのローカライズ |
-| `com.logiccuteguy.clientnetsim` | ClientSim Net | `0.1.2` | 2022.3 | VRChat ClientSim 向けのマルチプレイヤーネットワークシミュレーター。リモートのパペットプレイヤー、遅延/ジッター/ロス、所有権、途中参加、ネットワークデバッガー |
+| `com.logiccuteguy.clientnetsim` | ClientSim Net | `0.1.3` | 2022.3 | VRChat ClientSim 向けのマルチプレイヤーネットワークシミュレーター。リモートのパペットプレイヤー、遅延/ジッター/ロス、所有権、途中参加、ネットワークデバッガー |
 | `com.logiccuteguy.lcgnetwork` | LCG Network System | `0.1.0` | 2022.3 | VRChat ワールド向けのゾーン単位ネットワーク。通常の UdonSharp、Udon Graph、Udon Assembly の通信をゾーン経由にします |
 | `com.logiccuteguy.openworld` | OpenWorld | `0.0.1` | 2022.3 | VRChat 向けのチャンクグリッド型ワールドエンジン。チャンクストリーミング、インポスター、GPU インスタンシングの Block、ランタイム編集 |
 | `com.logiccuteguy.streamdata` | StreamData | `0.0.1` | 2022.3 | ワールドの読み込み後にテクスチャとライトマップを Web からストリーミング。GitHub Pages や自前のホストへの公開にも対応 |
@@ -142,15 +142,15 @@ VCC/ALCOM の VPM 一覧からインストールするか（先に一覧を更�
 
 ### `com.logiccuteguy.clientnetsim` — ClientSim Net
 
-ClientSim Net 0.1.2 は、各プレイヤーのワールドに全 PlayerObject のコピーを持たせ、PlayerObject の同期とイベントが各プレイヤー自身のクライアントで実行されるようにしました。0.1.1 は他のプレイヤーをすべてのワールドに名前付きカプセルで表示します。0.1.0 は最初のリリースです。VRChat の ClientSim に、それぞれ自分のワールドのコピーを動かすリモートのパペットプレイヤーを追加します。遅延、ジッター、ロス、実際の `RequestSerialization`/`OnDeserialization`、ネットワークイベントの送信先とレート制限、所有権、途中参加、ObjectSync 付きピックアップ、ネットワークデバッガー、テスト用サンプルワールドを含みます。
+ClientSim Net 0.1.3 は、パペットへの `Immobilize` でそのパペットの Udon が停止しないようにしました。0.1.2 は、各プレイヤーのワールドに全 PlayerObject のコピーを持たせ、PlayerObject の同期とイベントが各プレイヤー自身のクライアントで実行されるようにしました。0.1.1 は他のプレイヤーをすべてのワールドに名前付きカプセルで表示します。0.1.0 は最初のリリースです。VRChat の ClientSim に、それぞれ自分のワールドのコピーを動かすリモートのパペットプレイヤーを追加します。遅延、ジッター、ロス、実際の `RequestSerialization`/`OnDeserialization`、ネットワークイベントの送信先とレート制限、所有権、途中参加、ObjectSync 付きピックアップ、ネットワークデバッガー、テスト用サンプルワールドを含みます。
 
-- **最新バージョン**: 0.1.2 — [リリース](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.2)
+- **最新バージョン**: 0.1.3 — [リリース](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.3)
 - **Unity**: 2022.3
 - **ライセンス**: MIT
 - **VPM の依存関係**: `com.vrchat.worlds` `>=3.10.0`
 - **リポジトリ**: [LogicCuteGuy/ClientSimNet](https://github.com/LogicCuteGuy/ClientSimNet)
 
-VCC/ALCOM の VPM 一覧からインストールするか（先に一覧を更新してください）、`https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.2` を使います。インストール方法はプロジェクトごとに 1 つだけにしてください。
+VCC/ALCOM の VPM 一覧からインストールするか（先に一覧を更新してください）、`https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.3` を使います。インストール方法はプロジェクトごとに 1 つだけにしてください。
 
 ドキュメント: [概要](./clientsimnet/intro.md) · [ClientSim Net の使い方](./clientsimnet/usage.md)
 

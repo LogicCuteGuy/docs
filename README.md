@@ -13,7 +13,7 @@ Documentation site for LogicCuteGuy's Unity and VRChat packages, published at [d
 | [WASM2HLSL](https://github.com/LogicCuteGuy/WASM2HLSL) | `0.2.2` | [Overview](https://docs.logiccuteguy.com/unity-vrc/wasm2hlsl/intro) |
 | [UIHUD](https://github.com/LogicCuteGuy/UIHUD) | `0.2.0` | [Overview](https://docs.logiccuteguy.com/unity-vrc/uihud/intro) |
 | [LCG Localization](https://github.com/LogicCuteGuy/LCGLocalization) | `0.1.0` | [Overview](https://docs.logiccuteguy.com/unity-vrc/lcglocalization/intro) |
-| [ClientSim Net](https://github.com/LogicCuteGuy/ClientSimNet) | `0.1.2` | [Overview](https://docs.logiccuteguy.com/unity-vrc/clientsimnet/intro) |
+| [ClientSim Net](https://github.com/LogicCuteGuy/ClientSimNet) | `0.1.3` | [Overview](https://docs.logiccuteguy.com/unity-vrc/clientsimnet/intro) |
 | [OpenWorld](https://github.com/LogicCuteGuy/OpenWorld) | `0.0.1` | [Overview](https://docs.logiccuteguy.com/unity-vrc/openworld/intro) |
 | [StreamData](https://github.com/LogicCuteGuy/StreamData) | `0.0.1` | [Overview](https://docs.logiccuteguy.com/unity-vrc/streamdata/intro) |
 | [ZoneDraw](https://github.com/LogicCuteGuy/ZoneDraw) | `0.1.0` | [Overview](https://docs.logiccuteguy.com/unity-vrc/zonedraw/intro) |
@@ -40,7 +40,7 @@ UIHUD **0.2.0** fixes menu and HUD behaviour, adds Show HUD toggle sync and expa
 
 LCG Localization **0.1.0** is the initial release of text and asset localization for UdonSharp, baking Unity Localization tables into Udon. See the [overview](https://docs.logiccuteguy.com/unity-vrc/lcglocalization/intro).
 
-ClientSim Net **0.1.2** (initial release 0.1.0) is a multiplayer network simulator for VRChat's ClientSim: remote puppet players, latency/jitter/loss, real synced-variable delivery, ownership, late join and a network debugger. See the [overview](https://docs.logiccuteguy.com/unity-vrc/clientsimnet/intro).
+ClientSim Net **0.1.3** (initial release 0.1.0) is a multiplayer network simulator for VRChat's ClientSim: remote puppet players, latency/jitter/loss, real synced-variable delivery, ownership, late join and a network debugger. See the [overview](https://docs.logiccuteguy.com/unity-vrc/clientsimnet/intro).
 
 OpenWorld **0.0.1**, StreamData **0.0.1** and ZoneDraw **0.1.0** are initial releases. [OpenWorld](https://docs.logiccuteguy.com/unity-vrc/openworld/intro) is a chunk-grid world engine, [StreamData](https://docs.logiccuteguy.com/unity-vrc/streamdata/intro) streams textures and lightmaps from the web (OpenWorld depends on it), and [ZoneDraw](https://docs.logiccuteguy.com/unity-vrc/zonedraw/intro) draws barriers and trigger zones. All three are MIT.
 

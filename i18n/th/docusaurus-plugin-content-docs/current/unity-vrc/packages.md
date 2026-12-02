@@ -15,7 +15,7 @@ sidebar_position: 2
 | `com.logiccuteguy.wasm2hlsl` | WASM2HLSL for UdonSharp | `0.2.2` | 2022.3 | รัน kernel WebAssembly `.wasm` บน GPU เป็น HLSL shader เรียกจาก UdonSharp พร้อม async GPU readback |
 | `com.logiccuteguy.uihud` | UIHUD | `0.2.0` | 2022.3 | HUD, เมนูแบบเลื่อนเข้า และ UI widget สำหรับ world ของ VRChat และเกม Unity แบบ standalone บน VR, desktop และมือถือ |
 | `com.logiccuteguy.lcglocalization` | LCG Localization | `0.1.0` | 2022.3 | แปลข้อความและ asset สำหรับ UdonSharp โดย bake ตารางของ Unity Localization เป็น Udon |
-| `com.logiccuteguy.clientnetsim` | ClientSim Net | `0.1.2` | 2022.3 | ตัวจำลอง network แบบหลายผู้เล่นสำหรับ VRChat ClientSim: ผู้เล่น remote แบบ puppet, latency/jitter/loss, ownership, late join และ network debugger |
+| `com.logiccuteguy.clientnetsim` | ClientSim Net | `0.1.3` | 2022.3 | ตัวจำลอง network แบบหลายผู้เล่นสำหรับ VRChat ClientSim: ผู้เล่น remote แบบ puppet, latency/jitter/loss, ownership, late join และ network debugger |
 | `com.logiccuteguy.lcgnetwork` | LCG Network System | `0.1.0` | 2022.3 | networking แบบจำกัดตามโซนสำหรับ world ของ VRChat: จัดเส้นทาง networking ปกติของ UdonSharp, Udon Graph และ Udon Assembly ผ่านโซน |
 | `com.logiccuteguy.openworld` | OpenWorld | `0.0.1` | 2022.3 | เอนจินโลกแบบแบ่งกริดเป็น chunk สำหรับ VRChat: สตรีม chunk, impostor, Block แบบ GPU instancing และแก้ไขขณะเล่น |
 | `com.logiccuteguy.streamdata` | StreamData | `0.0.1` | 2022.3 | สตรีม texture และ lightmap ของโลก VRChat จากเว็บหลังโลกโหลดเสร็จ พร้อมเผยแพร่ขึ้น GitHub Pages หรือโฮสต์ของคุณเอง |
@@ -142,15 +142,15 @@ LCG Localization 0.1.0 เป็นรุ่นแรกที่เผยแพ
 
 ### `com.logiccuteguy.clientnetsim` — ClientSim Net
 
-ClientSim Net 0.1.2 ทำให้ world ของผู้เล่นแต่ละคนมีสำเนา PlayerObject ทั้งหมดเป็นของตัวเอง การ sync และ event ของ PlayerObject จึงทำงานบน client ของผู้เล่นคนนั้น 0.1.1 แสดงผู้เล่นคนอื่นเป็น capsule ติดชื่อในทุก world และ 0.1.0 เป็นรุ่นแรก แพ็กเกจเพิ่มผู้เล่น remote แบบ puppet ให้ ClientSim ของ VRChat โดยแต่ละคนรันสำเนา world ของตัวเอง มี latency, jitter และ loss, `RequestSerialization`/`OnDeserialization` จริง, target และ rate limit ของ network event, ownership, late join, pickup ที่มี ObjectSync, network debugger และ world ตัวอย่างสำหรับทดสอบ
+ClientSim Net 0.1.3 แก้ให้ `Immobilize` บน puppet ไม่ทำให้ Udon ของ puppet นั้นหยุดทำงาน 0.1.2 ทำให้ world ของผู้เล่นแต่ละคนมีสำเนา PlayerObject ทั้งหมดเป็นของตัวเอง การ sync และ event ของ PlayerObject จึงทำงานบน client ของผู้เล่นคนนั้น 0.1.1 แสดงผู้เล่นคนอื่นเป็น capsule ติดชื่อในทุก world และ 0.1.0 เป็นรุ่นแรก แพ็กเกจเพิ่มผู้เล่น remote แบบ puppet ให้ ClientSim ของ VRChat โดยแต่ละคนรันสำเนา world ของตัวเอง มี latency, jitter และ loss, `RequestSerialization`/`OnDeserialization` จริง, target และ rate limit ของ network event, ownership, late join, pickup ที่มี ObjectSync, network debugger และ world ตัวอย่างสำหรับทดสอบ
 
-- **เวอร์ชันล่าสุด**: 0.1.2 — [release](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.2)
+- **เวอร์ชันล่าสุด**: 0.1.3 — [release](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.3)
 - **Unity**: 2022.3
 - **สัญญาอนุญาต**: MIT
 - **VPM dependencies**: `com.vrchat.worlds` `>=3.10.0`
 - **Repository**: [LogicCuteGuy/ClientSimNet](https://github.com/LogicCuteGuy/ClientSimNet)
 
-ติดตั้งผ่านรายการ VPM ใน VCC/ALCOM (รีเฟรชรายการก่อน) หรือใช้ `https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.2` และเลือกวิธีติดตั้งเพียงวิธีเดียวต่อโปรเจกต์
+ติดตั้งผ่านรายการ VPM ใน VCC/ALCOM (รีเฟรชรายการก่อน) หรือใช้ `https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.3` และเลือกวิธีติดตั้งเพียงวิธีเดียวต่อโปรเจกต์
 
 เอกสาร: [ภาพรวม](./clientsimnet/intro.md) · [การใช้งาน ClientSim Net](./clientsimnet/usage.md)
 
