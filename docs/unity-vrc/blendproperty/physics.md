@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Physics, materials and interaction
 
-> Documentation version: **0.3.0**
+> Documentation version: **0.3.1**
 
 These components keep their `BlendUdon…` names in both project types: UdonSharp in VRChat, native MonoBehaviours without the Worlds SDK. Physics simulation and its networking are separate concerns.
 
@@ -14,7 +14,7 @@ Add **Blend Property > Physics > Physics Tab**. Choosing a physics type adds/con
 
 **Scope > Scene** links Physics Tab objects across the scene; **Parent** limits links to siblings under the same parent. It connects simulation force fields, collisions, brushes and flows. Manually populated components without a Physics Tab are not auto-filled. Rigid Body creates a Rigidbody/collider; Constraint creates a Unity joint whose **Connected Body** you must assign.
 
-Only one mesh-moving physics feature (Cloth/Soft Body, Dynamic Waves or Explode) can be active per object. Re-bake when the mesh or bake-dependent settings change. Mesh-based cloth, hair and particle emission need readable source data.
+Only one mesh-moving physics feature (Cloth/Soft Body, Dynamic Waves or Explode) can be active per object. Re-bake when the mesh or bake-dependent settings change. Mesh-based cloth and hair need readable source data; particle emission doesn't (since 0.3.1).
 
 The Editor screenshot shows the type buttons and **Scope** dropdown. Choose the type for your selected object; this setup view is not a running simulation.
 
@@ -27,7 +27,7 @@ The Editor screenshot shows the type buttons and **Scope** dropdown. Choose the 
 | Feature | Components and setup |
 |---|---|
 | Cloth / soft body | `BlendUdonCloth`; **Bake Cloth**. Vertex-color red pins vertices; **Goal** applies when there are no colors. **Shape** preserves a closed body's rest shape. Re-bake after mesh/pinning/Goal changes |
-| Particles | `BlendUdonParticles`; **Bake Particles**. Emitter shapes, rate/bursts/`Emit(count)`, forces, collision, lifetime curves and texture sheets. Billboard or **Render As Object**; rebake capacity/renderer/source changes |
+| Particles | `BlendUdonParticles`; **Bake Particles**. Emitter shapes, rate/bursts/`Emit(count)`, forces, collision, lifetime curves and texture sheets. Billboard or **Render As Object**; random start colour from two colours or a gradient; plays in the Scene view while selected; rebake capacity/renderer/source changes |
 | Hair | `BlendUdonHair`; **Bake Hair** after mesh, Number, Segments or Hair Length changes. GPU strands with stiffness, gravity and fields; not a combing/clumping or hair-to-hair collision system |
 | Gas/fire/liquid | `BlendUdonFluid` on a Cube domain + `BlendUdonFluidFlow` sources; **Bake Fluid Domain**. Re-bake domain type, resolution, solver/capacity or box proportion changes. Enable **Simulate**; liquid fills/resets inside a closed domain |
 | Paint | `BlendUdonDynamicPaint` + `BlendUdonPaintBrush`; **Bake Dynamic Paint** after mesh/resolution changes. Paint/wetness over the material's texture |
@@ -82,7 +82,7 @@ Standalone Synced Panel/Network Event act locally. `BlendUdonPlayerColliders` cr
 - GPU simulations require compatible render textures/readback. Mesh readback can lag one or two frames. Verify target hardware, especially Quest; this documentation update does not test it.
 - Nothing moves: check Simulate, bake data, source Read/Write, visible fluid domain and graphics support. Wrong links: review Scope and manually assigned lists. Wrong remote result: distinguish shared controls from local simulation state.
 
-See the [illustrated workflow](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.0/Documentation~/IllustratedWorkflow.md) and [full component guide](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.2.1/Documentation~/BlendProperty.md).
+See the [illustrated workflow](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.1/Documentation~/IllustratedWorkflow.md) and [full component guide](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.2.1/Documentation~/BlendProperty.md).
 
 ## Upgrading panels and example assets to 0.2.0
 

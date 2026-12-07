@@ -53,7 +53,9 @@ DigHoleIt 0.7.0 adds Dig Pen prefabs, runtime tree/detail planting and erasing (
 Version 0.7.2 is available through VPM and GitHub. See [installation](./digholeit/getting-started.md).
 Diggable voxel terrain for Unity: runtime holes, tunnels, caves, soil and terrain-layer painting, with synchronized VRChat edits and a separate standalone C# runtime.
 
-### [BlendProperty](./blendproperty/intro.md) — `com.logiccuteguy.blendproperty` v0.3.0
+### [BlendProperty](./blendproperty/intro.md) — `com.logiccuteguy.blendproperty` v0.3.1
+
+0.3.1: particles play in the Scene view when selected, random start colour from a gradient, no Read/Write needed for the emitter mesh, and Udon sync mode None.
 
 0.2.1 is a documentation release: it adds step-by-step VCC/ALCOM installation and clarifies the Git/ZIP alternatives. Runtime code and example assets are unchanged from 0.2.0.
 

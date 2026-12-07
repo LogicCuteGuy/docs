@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Physics, material และ interaction
 
-> เวอร์ชันเอกสาร: **0.3.0**
+> เวอร์ชันเอกสาร: **0.3.1**
 
 Component ยังคงชื่อ `BlendUdon…` ทั้งสองประเภท project: VRChat ใช้ UdonSharp ส่วนไม่มี Worlds SDK ใช้ native MonoBehaviour ต้องแยก physics simulation ออกจาก networking
 
@@ -14,7 +14,7 @@ Component ยังคงชื่อ `BlendUdon…` ทั้งสองปร
 
 **Scope > Scene** เชื่อม Physics Tab object ทั้ง scene ส่วน **Parent** จำกัดใต้ parent เดียวกัน เชื่อม force field, collision, brush และ flow แต่ไม่เติม list ของ component ที่ตั้งเองโดยไม่มี Physics Tab Rigid Body สร้าง Rigidbody/collider ส่วน Constraint สร้าง Unity joint ซึ่งต้องกำหนด **Connected Body** เอง
 
-Cloth/Soft Body, Dynamic Waves และ Explode ที่เปลี่ยน mesh ใช้ได้หนึ่งชนิดต่อ object ต้อง rebake เมื่อเปลี่ยน mesh หรือค่าที่มีผลต่อ bake และ cloth/hair/particle ที่ emit จาก mesh ต้องอ่าน source mesh ได้
+Cloth/Soft Body, Dynamic Waves และ Explode ที่เปลี่ยน mesh ใช้ได้หนึ่งชนิดต่อ object ต้อง rebake เมื่อเปลี่ยน mesh หรือค่าที่มีผลต่อ bake และ cloth/hair ที่ใช้ mesh ต้องอ่าน source mesh ได้ ส่วน particle ที่ emit จาก mesh ไม่ต้องแล้วตั้งแต่ 0.3.1
 
 ภาพ Editor แสดงปุ่มประเภท physics และ dropdown **Scope** ให้เลือกประเภทที่ต้องการบน object ที่เลือก ภาพตั้งค่านี้ยังไม่ใช่ผล simulation ที่กำลังรัน
 
@@ -27,7 +27,7 @@ Cloth/Soft Body, Dynamic Waves และ Explode ที่เปลี่ยน 
 | ฟีเจอร์ | Component และการตั้งค่า |
 |---|---|
 | Cloth / soft body | `BlendUdonCloth`, **Bake Cloth** ใช้ vertex color ช่อง red pin; ถ้าไม่มี color ใช้ **Goal** ส่วน **Shape** รักษารูป closed body ต้อง rebake หลังแก้ mesh/pin/Goal |
-| Particles | `BlendUdonParticles`, **Bake Particles** มี shape, rate/burst/`Emit(count)`, force, collision, lifetime และ texture sheet เลือก Billboard / **Render As Object**; rebake หลังเปลี่ยน capacity/renderer/source |
+| Particles | `BlendUdonParticles`, **Bake Particles** มี shape, rate/burst/`Emit(count)`, force, collision, lifetime และ texture sheet เลือก Billboard / **Render As Object**; สีเริ่มต้นสุ่มจาก 2 สีหรือ gradient; เล่นใน Scene view ขณะเลือก; rebake หลังเปลี่ยน capacity/renderer/source |
 | Hair | `BlendUdonHair`, **Bake Hair** หลังแก้ mesh/Number/Segments/Hair Length ใช้ stiffness, gravity และ field ไม่ใช่ระบบ combing/clumping หรือ hair-to-hair collision |
 | Gas/fire/liquid | `BlendUdonFluid` บน Cube domain กับ source `BlendUdonFluidFlow`, **Bake Fluid Domain** ต้อง rebake หลังเปลี่ยน domain type, resolution, solver/capacity หรือสัดส่วนกล่อง เปิด **Simulate**; liquid อยู่ใน closed domain |
 | Paint | `BlendUdonDynamicPaint` + `BlendUdonPaintBrush`, **Bake Dynamic Paint** หลังแก้ mesh/resolution เก็บ paint/wetness บน material texture |
@@ -82,7 +82,7 @@ Standalone Synced Panel/Network Event ทำงาน local `BlendUdonPlayerColl
 - GPU ต้องมี render texture/readback ที่รองรับ Mesh readback อาจช้า 1–2 frame ต้องตรวจ hardware เป้าหมายโดยเฉพาะ Quest รอบอัปเดต docs นี้ไม่ได้ทดสอบจริง
 - ไม่เคลื่อนไหว: ตรวจ Simulate, bake data, Read/Write, fluid domain ที่มองเห็นและ GPU หาก link ผิดให้ตรวจ Scope/list หาก remote ไม่เหมือนกันให้แยก control sync กับ simulation local
 
-ดู[workflow พร้อมภาพ](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.0/Documentation~/IllustratedWorkflow.md) และ[คู่มือ component ทั้งหมด](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.2.1/Documentation~/BlendProperty.md)
+ดู[workflow พร้อมภาพ](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.1/Documentation~/IllustratedWorkflow.md) และ[คู่มือ component ทั้งหมด](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.2.1/Documentation~/BlendProperty.md)
 
 ## อัปเกรด panel และ example asset เป็น 0.2.0
 

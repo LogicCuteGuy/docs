@@ -53,7 +53,9 @@ DigHoleIt 0.7.0 は Dig Pen prefab、実行時の木・detail の配置/削除�
 0.7.2 は VPM と GitHub で公開されています。[導入方法](./digholeit/getting-started.md)を参照してください。
 Unity Terrain に実行時の穴、トンネル、洞窟、土の追加、terrain layer のペイントを提供する voxel terrain システムです。VRChat 同期と standalone C# runtime に対応します。
 
-### [BlendProperty](./blendproperty/intro.md) — `com.logiccuteguy.blendproperty` v0.3.0
+### [BlendProperty](./blendproperty/intro.md) — `com.logiccuteguy.blendproperty` v0.3.1
+
+0.3.1: 選択すると Scene view で particle が再生、開始色を gradient からランダムに選択、emitter mesh の Read/Write が不要、Udon sync mode は None。
 
 0.2.1 はドキュメント更新です。VCC/ALCOM の手順と Git/ZIP による代替インストールを明確にします。Runtime code と example asset は 0.2.0 から変更ありません。
 

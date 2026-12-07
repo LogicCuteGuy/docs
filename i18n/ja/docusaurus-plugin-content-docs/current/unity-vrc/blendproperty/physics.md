@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Physics・material・interaction
 
-> ドキュメントバージョン: **0.3.0**
+> ドキュメントバージョン: **0.3.1**
 
 `BlendUdon…` という名前を両 project で保持します。VRChat は UdonSharp、Worlds SDK がなければ native MonoBehaviour です。Physics simulation と networking は別です。
 
@@ -14,7 +14,7 @@ sidebar_position: 4
 
 **Scope > Scene** は scene 全体、**Parent** は同じ親の下に限定して Physics Tab object を接続します。Force field、collision、brush、flow を連携します。Physics Tab なしで手動設定した component の list は自動補完しません。Rigid Body は Rigidbody/collider、Constraint は Unity joint を作り、**Connected Body** は自分で割り当てます。
 
-Mesh を動かす Cloth/Soft Body、Dynamic Waves、Explode は同一 object で一つだけです。Mesh または Bake 対象設定を変えたら再 Bake します。Cloth/hair/mesh-emission particle は readable source が必要です。
+Mesh を動かす Cloth/Soft Body、Dynamic Waves、Explode は同一 object で一つだけです。Mesh または Bake 対象設定を変えたら再 Bake します。Cloth/hair は readable source が必要です。Particle の mesh emission は 0.3.1 から不要です。
 
 Editor 画像では種類の button と **Scope** dropdown を確認できます。選択 object に必要な種類を選びます。この設定画面は simulation の実行結果ではありません。
 
@@ -27,7 +27,7 @@ Editor 画像では種類の button と **Scope** dropdown を確認できます
 | 機能 | Component と設定 |
 |---|---|
 | Cloth / soft body | `BlendUdonCloth`、**Bake Cloth**。Vertex color の red が pin、color なしは **Goal**。**Shape** は closed body の rest shape を保持。Mesh/pin/Goal 変更後に再 Bake |
-| Particles | `BlendUdonParticles`、**Bake Particles**。Shape、rate/burst/`Emit(count)`、force、collision、lifetime、texture sheet。Billboard / **Render As Object**。Capacity/renderer/source 変更後に再 Bake |
+| Particles | `BlendUdonParticles`、**Bake Particles**。Shape、rate/burst/`Emit(count)`、force、collision、lifetime、texture sheet。Billboard / **Render As Object**。開始色は 2 色または gradient からランダム。選択中は Scene view で再生。Capacity/renderer/source 変更後に再 Bake |
 | Hair | `BlendUdonHair`、**Bake Hair**。Mesh/Number/Segments/Hair Length 変更後に再 Bake。Stiffness/gravity/field に対応し、combing/clumping/hair 同士の衝突は非対応 |
 | Gas/fire/liquid | Cube domain の `BlendUdonFluid` + source の `BlendUdonFluidFlow`、**Bake Fluid Domain**。Domain type、resolution、solver/capacity、箱の比率で再 Bake。**Simulate** を有効化。Liquid は閉じた domain 内 |
 | Paint | `BlendUdonDynamicPaint` + `BlendUdonPaintBrush`、**Bake Dynamic Paint**。Mesh/resolution 変更後に再 Bake。Material texture 上に paint/wetness |
@@ -82,7 +82,7 @@ Standalone の Synced Panel/Network Event は local です。`BlendUdonPlayerCol
 - GPU は対応 render texture/readback が必要。Mesh readback は 1〜2 frame 遅れる場合があります。特に Quest は実機確認が必要で、この docs 更新では試していません。
 - 動かない場合: Simulate、Bake data、Read/Write、fluid の可視状態、GPU を確認。接続違いは Scope/list、remote の差は control 同期と local simulation の違いを確認。
 
-[画像付き workflow](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.0/Documentation~/IllustratedWorkflow.md)と[全 component guide](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.2.1/Documentation~/BlendProperty.md)も参照してください。
+[画像付き workflow](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.1/Documentation~/IllustratedWorkflow.md)と[全 component guide](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.2.1/Documentation~/BlendProperty.md)も参照してください。
 
 ## 0.2.0 への panel・example 更新
 

@@ -4,11 +4,18 @@ sidebar_position: 1
 
 # BlendProperty
 
-> ドキュメントバージョン: **0.3.0** · [リリース](https://github.com/LogicCuteGuy/BlendProperty/releases/tag/v0.3.0)
+> ドキュメントバージョン: **0.3.1** · [リリース](https://github.com/LogicCuteGuy/BlendProperty/releases/tag/v0.3.1)
 
 **Blend Property** (`com.logiccuteguy.blendproperty`) は **MeshFilter** を持つ Unity object に Blender 風の modifier component を追加します。上から順に適用し、Editor で preview して mesh asset に保存します。既定の build には stack ではなく Bake 済み mesh が入ります。
 
 **Unity 2022.3 以降**が必要です。ProBuilder は任意で、導入済みなら bridge が有効になります。SkinnedMeshRenderer、bone、blend shape は非対応です。[Modifier 一覧](./modifiers.md)と[Runtime/build](./runtime.md)を参照してください。
+
+## 0.3.1 の新機能
+
+- **選択すると再生:** `BlendUdonParticles` は、それ自体かその上の object(たとえば載っているツリー)を選択すると Scene view で再生され、選択を外すと止まります。Unity の Particle System と同じ動きです。**Stop Preview**、**Restart**、**Emit 30** は引き続き Inspector にあります。
+- **Start Color Gradient:** **Use Start Color Gradient** をオンにすると、各 particle の開始色が gradient 全体からランダムに選ばれます(Unity の Random Color)。**Convert to Blend Property Particles** は両端の 2 色だけでなく gradient 全体を引き継ぎます。
+- **Read/Write 不要:** Bake は emitter mesh と **Instance Mesh** を Editor で読むため、それらの model は Read/Write をオフのままにできます。
+- **同期なし:** 各プレイヤーが自分の particle を計算するため、`BlendUdonParticles` の Udon sync mode は None になりました。
 
 ## 0.3.0 の新機能
 
@@ -38,7 +45,7 @@ sidebar_position: 1
 
 1. [LogicCuteGuy VPM repository を追加](https://vpm.logiccuteguy.com/)するか、app の repository 設定で `https://vpm.logiccuteguy.com/index.json` を手動追加します。追加済みなら listing を更新してください。
 2. Unity project の **Manage Project** を開き、必要なら LogicCuteGuy repository を有効にします。
-3. **Blend Property** (`com.logiccuteguy.blendproperty`) を探し、**0.3.0** を追加します。
+3. **Blend Property** (`com.logiccuteguy.blendproperty`) を探し、**0.3.1** を追加します。
 4. Unity で project を開き、package の import を待ちます。
 
 [VPM リスト](../packages.md)は GitHub Releases と同じ名前付き ZIP を配布します。Dependency は `com.unity.ugui` **1.0.0** です。VRChat runtime deformer は Worlds SDK と stock UdonSharp または LCGUdonSharp がある project で使います。
@@ -48,10 +55,10 @@ sidebar_position: 1
 **Window > Package Manager > + > Add package from git URL** に入力します。
 
 ```text
-https://github.com/LogicCuteGuy/BlendProperty.git#v0.3.0
+https://github.com/LogicCuteGuy/BlendProperty.git#v0.3.1
 ```
 
-ほかに tag repository を `Packages/com.logiccuteguy.blendproperty` に配置するか、release の `com.logiccuteguy.blendproperty-0.3.0.zip` をその folder に展開します。`package.json` は package の直下に置きます。
+ほかに tag repository を `Packages/com.logiccuteguy.blendproperty` に配置するか、release の `com.logiccuteguy.blendproperty-0.3.1.zip` をその folder に展開します。`package.json` は package の直下に置きます。
 
 重複を避けるため、**project ごとにインストール方法を一つだけ**選んでください。
 
@@ -73,7 +80,7 @@ Mesh を選択し、Inspector の **Modifier Stack** を確認します。左が
 
 [![Unity Editor の Modifier Stack Inspector と Bevel 適用前後の cube](/img/blendproperty/workflow-stack.png)](/img/blendproperty/workflow-stack.png)
 
-[原寸画像を開く](/img/blendproperty/workflow-stack.png)。画像は[tag 固定の元ガイド](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.0/Documentation~/IllustratedWorkflow.md)から再利用しています。Inspector 内の version 表記が 0.2.0 より古い場合があります。以下では Editor 設定と local ClientSim の結果を区別します。
+[原寸画像を開く](/img/blendproperty/workflow-stack.png)。画像は[tag 固定の元ガイド](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.1/Documentation~/IllustratedWorkflow.md)から再利用しています。Inspector 内の version 表記が 0.2.0 より古い場合があります。以下では Editor 設定と local ClientSim の結果を区別します。
 
 ## サンプル
 
@@ -91,6 +98,6 @@ Shape 編集中も stack が有効です。Vertex/edge/face 選択は未変形 c
 
 ## ソースとライセンス
 
-[Repository](https://github.com/LogicCuteGuy/BlendProperty) · [バージョン固定 user guide](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.0/Documentation~/BlendProperty.md) · [MIT license](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.2.1/LICENSE)
+[Repository](https://github.com/LogicCuteGuy/BlendProperty) · [バージョン固定 user guide](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.1/Documentation~/BlendProperty.md) · [MIT license](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.2.1/LICENSE)
 
-最初の modifier 後は stack の **Add Modifier** button から Generate / Deform / Edit / Normals を選べます。Physics は **Blend Property > Physics > Physics Tab**。[Physics](./physics.md)と[画像付き workflow](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.0/Documentation~/IllustratedWorkflow.md)を参照してください。
+最初の modifier 後は stack の **Add Modifier** button から Generate / Deform / Edit / Normals を選べます。Physics は **Blend Property > Physics > Physics Tab**。[Physics](./physics.md)と[画像付き workflow](https://github.com/LogicCuteGuy/BlendProperty/blob/v0.3.1/Documentation~/IllustratedWorkflow.md)を参照してください。
