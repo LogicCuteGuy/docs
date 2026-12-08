@@ -12,7 +12,7 @@ sidebar_position: 2
 | `com.logiccuteguy.lcgudonsharp` | LCGUdonSharp | `0.5.0` | 2022.3 | コンパイラーフックで SDK の UdonSharp にインターフェース、async/await、try/catch、コレクション/JSON、拡張 C# を追加 |
 | `com.logiccuteguy.digholeit` | DigHoleIt | `0.7.2` | 2022.3 | 同期 runtime edit、foliage、package example、seam のない terrain hole edge に対応した掘削可能な voxel zone |
 | `com.logiccuteguy.blendproperty` | Blend Property | `0.3.1` | 2022.3+ | Unity mesh modifier stack と GPU physics、VRChat/native standalone 共通 component |
-| `com.logiccuteguy.wasm2hlsl` | WASM2HLSL for UdonSharp | `0.2.2` | 2022.3 | `.wasm` WebAssembly カーネルを HLSL シェーダーとして GPU 上で実行し、UdonSharp から async GPU readback で読む |
+| `com.logiccuteguy.wasm2hlsl` | WASM2HLSL for UdonSharp | `0.2.3` | 2022.3 | `.wasm` WebAssembly カーネルを HLSL シェーダーとして GPU 上で実行し、UdonSharp から async GPU readback で読む |
 | `com.logiccuteguy.uihud` | UIHUD | `0.2.0` | 2022.3 | VRChat ワールドとスタンドアロン Unity ゲーム向けの HUD、スライドインメニュー、UI ウィジェット。VR、デスクトップ、モバイルに対応 |
 | `com.logiccuteguy.lcglocalization` | LCG Localization | `0.1.0` | 2022.3 | Unity Localization のテーブルを Udon にベイクする、UdonSharp 向けのテキストとアセットのローカライズ |
 | `com.logiccuteguy.clientnetsim` | ClientSim Net | `0.1.3` | 2022.3 | VRChat ClientSim 向けのマルチプレイヤーネットワークシミュレーター。リモートのパペットプレイヤー、遅延/ジッター/ロス、所有権、途中参加、ネットワークデバッガー |
@@ -96,17 +96,19 @@ VCC/ALCOM の VPM リスト、`https://github.com/LogicCuteGuy/BlendProperty.git
 
 ### `com.logiccuteguy.wasm2hlsl` — WASM2HLSL for UdonSharp
 
+WASM2HLSL 0.2.3 は f64（double）カーネルのコンパイルが約 3 倍速くなりました。加算・減算を 1 つのコードパスにまとめ（GPU 命令 約 490 → 約 170）、`Example/DeepZoom` のコンパイルは 23.5 秒 → 7.1 秒です。結果はビット単位で変わりません。[CHANGELOG.md](https://github.com/LogicCuteGuy/WASM2HLSL/blob/0.2.3/CHANGELOG.md) を参照。
+
 WASM2HLSL 0.2.0 は大きな定数テーブルをテクスチャから読みます。1 KB 以上の `.rodata`（`static` / `const` テーブル、`include_bytes!`）は `_WasmRom` として設定された `rom` テクスチャから供給され、64000 バイトのメモリ制限の対象外になります（ソース変更は不要）。**Texture Constants From (bytes)** インポート設定でしきい値を決めます（デフォルト 1024、0 はすべてレジスタ内）。混雑したインスタンスでのオーディオ途切れ、hitch 後の Chroma write-ahead 再同期（新 `maxLead`、131072 フレームの出力リング）、ワールド退出時の `WasmGpuRunner` の Udon 例外も修正します。[CHANGELOG.md](https://github.com/LogicCuteGuy/WASM2HLSL/blob/0.2.0/CHANGELOG.md) を参照。
 
 WASM2HLSL 0.1.0 は WebAssembly モジュールを HLSL シェーダーに変換し、UdonSharp から GPU 上で実行します。`.wasm` を `Assets/` に置くと、インポーターが export ごとに shader/material/render texture を `.wasm` アセット内に生成します。`WasmGpuRunner` が引数と入力を設定してピクセルごとに 1 回 blit し、`VRCAsyncGPUReadback` で結果を読み戻します。カーネルは Rust/C/Zig/AssemblyScript/TinyGo で書き、ソースの `@size` / `@traps` タグで設定します。`f32`/`f64`/`i64`/`v128` と参照型に対応し、GPU の `f32` 丸め以外はビット一致です。
 
-- **最新版**: 0.2.2 — [release](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.2)
+- **最新版**: 0.2.3 — [release](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.3)
 - **Unity**: 2022.3
 - **License**: MIT
 - **VPM dependency**: `com.vrchat.worlds` `3.x.x`（`>=3.10.5`）
 - **Repository**: [LogicCuteGuy/WASM2HLSL](https://github.com/LogicCuteGuy/WASM2HLSL)
 
-VCC/ALCOM の VPM リスト（先に更新）、`https://github.com/LogicCuteGuy/WASM2HLSL.git#0.2.2`、`Packages/com.logiccuteguy.wasm2hlsl` への埋め込み、または名前付き `com.logiccuteguy.wasm2hlsl-0.2.2.zip` release asset を使います。重複を避けるため project ごとに方法を一つだけ選び、Git/ZIP では先に [LCGUdonSharp](./lcgudonsharp/install.md) をインストールしてください。
+VCC/ALCOM の VPM リスト（先に更新）、`https://github.com/LogicCuteGuy/WASM2HLSL.git#0.2.3`、`Packages/com.logiccuteguy.wasm2hlsl` への埋め込み、または名前付き `com.logiccuteguy.wasm2hlsl-0.2.3.zip` release asset を使います。重複を避けるため project ごとに方法を一つだけ選び、Git/ZIP では先に [LCGUdonSharp](./lcgudonsharp/install.md) をインストールしてください。
 
 ドキュメント: [概要](./wasm2hlsl/intro.md) · [はじめに](./wasm2hlsl/getting-started.md)
 

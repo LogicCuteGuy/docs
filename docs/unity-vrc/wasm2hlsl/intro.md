@@ -4,11 +4,16 @@ sidebar_position: 1
 
 # WASM2HLSL
 
-> Documentation version: **0.2.2** · [Release](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.2)
+> Documentation version: **0.2.3** · [Release](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.3)
 
 **WASM2HLSL for UdonSharp** (`com.logiccuteguy.wasm2hlsl`) runs WebAssembly on the GPU in a VRChat world. Drop a `.wasm` file into the project and the editor translates it to HLSL; an UdonSharp `WasmGpuRunner` then executes the exported function once per pixel of a render texture and reads the results back into Udon.
 
 Write the kernel in **Rust, C/C++, Zig, AssemblyScript or TinyGo** instead of hand-written HLSL. Udon is slow — roughly 1000× slower than C# — but a pixel shader running the same logic over thousands of pixels in parallel is not.
+
+## What's new in 0.2.3
+
+- f64 (double) add and subtract share one code path: ~170 GPU instructions instead of ~490. fxc's compile time grows with the square of shader size, so f64 kernels compile much faster — `Example/DeepZoom` takes 7.1 s instead of 23.5 s. Results are unchanged, bit for bit.
+- Importer version 10 reimports every `.wasm` once. See [CHANGELOG.md](https://github.com/LogicCuteGuy/WASM2HLSL/blob/0.2.3/CHANGELOG.md).
 
 ## What's new in 0.2.2
 
@@ -42,7 +47,7 @@ Initial release: `.wasm` → HLSL translation, the `WasmGpuRunner` U# component,
 
 1. [Add the LogicCuteGuy VPM repository](https://vpm.logiccuteguy.com/) to VCC/ALCOM, or add `https://vpm.logiccuteguy.com/index.json` manually. Refresh the listing if it is already added.
 2. Open **Manage Project** for your Unity project.
-3. Find **WASM2HLSL for UdonSharp** (`com.logiccuteguy.wasm2hlsl`) and add **0.2.2**.
+3. Find **WASM2HLSL for UdonSharp** (`com.logiccuteguy.wasm2hlsl`) and add **0.2.3**.
 4. Open the project in Unity and let the package import.
 
 ### Unity Package Manager / manual
@@ -50,10 +55,10 @@ Initial release: `.wasm` → HLSL translation, the `WasmGpuRunner` U# component,
 In **Window > Package Manager > + > Add package from git URL**, enter:
 
 ```text
-https://github.com/LogicCuteGuy/WASM2HLSL.git#0.2.2
+https://github.com/LogicCuteGuy/WASM2HLSL.git#0.2.3
 ```
 
-Alternatively place the tagged repository at `Packages/com.logiccuteguy.wasm2hlsl`, or extract the named `com.logiccuteguy.wasm2hlsl-0.2.2.zip` from [the release](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.2) into that folder, with `package.json` at its root. Do not use GitHub's automatic **Source code (zip)** archive.
+Alternatively place the tagged repository at `Packages/com.logiccuteguy.wasm2hlsl`, or extract the named `com.logiccuteguy.wasm2hlsl-0.2.3.zip` from [the release](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.3) into that folder, with `package.json` at its root. Do not use GitHub's automatic **Source code (zip)** archive.
 
 Choose **one installation method per project** to avoid duplicate copies.
 

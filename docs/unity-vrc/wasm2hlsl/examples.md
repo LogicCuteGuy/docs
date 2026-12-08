@@ -36,7 +36,7 @@ Processes a sweep of 98,304 samples (a 512 × 192 texture) with a 65-tap FIR fil
 A 256 × 256 zoom in `f64` that doubles 32 times. With `f32` it would break down after about 17. With 8 bands it costs about 3.5 ms per frame, or about 27 ms for a full image.
 
 :::note
-This shader takes about a minute to compile.
+This shader takes about 7 seconds to compile.
 :::
 
 The results match Node.js. It is displayed with `WASM2HLSL/Int Display` in **Iteration Palette** mode.
