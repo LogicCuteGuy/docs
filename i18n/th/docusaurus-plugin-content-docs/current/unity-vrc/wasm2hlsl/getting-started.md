@@ -67,6 +67,8 @@ public void OnWasmComplete() { Debug.Log(runner.resultFunction + ": " + runner.r
 
 wasm แบบ release เก็บชื่อฟังก์ชันไว้แต่ทิ้งชื่อพารามิเตอร์ จึงอ่านจากซอร์สข้าง `.wasm` (โฟลเดอร์นั้นและ `src/`; ตั้ง **Source Path** ในการตั้ง import ของ `.wasm` ได้ถ้าต้องการ) ซอร์สในโปรเจกต์จะทำให้ `.wasm` reimport เมื่อเปลี่ยน รูปแบบ export ที่รองรับ:
 
+ถ้าจะส่ง `.wasm` โดยไม่มี source (ตั้งแต่ 0.2.5) ให้กด **Bake from source** ใน import settings หรือเรียก `WasmImporter.Bake(path)` จาก editor script ขนาด, trap, ชื่อ argument และ doc จะถูกเก็บไว้ใน `.meta` และใช้แทน source ถ้าแก้ source ให้ bake ใหม่ ส่วน **Clear** จะกลับไปอ่านจาก source
+
 | ภาษา | Export | เปลี่ยนชื่อ |
 |---|---|---|
 | Rust | `pub extern "C" fn name(a: i32)` | `#[export_name = "x"]` |

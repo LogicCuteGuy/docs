@@ -67,6 +67,8 @@ One function runs at a time per runner (`busy`); each function keeps its own arg
 
 Release wasm keeps function names but drops parameter names, so they are read from the source next to the `.wasm` (its folder and `src/`; point **Source Path** in the `.wasm` import settings elsewhere if needed). Source in the project reimports the `.wasm` when it changes. Recognised exports:
 
+To ship a `.wasm` without its source (since 0.2.5), press **Bake from source** in its import settings, or call `WasmImporter.Bake(path)` from an editor script: the sizes, traps, argument names and docs are stored in the `.meta` and used instead of the source. Bake again after the source changes; **Clear** reads the source again.
+
 | Language | Export | Rename |
 |---|---|---|
 | Rust | `pub extern "C" fn name(a: i32)` | `#[export_name = "x"]` |

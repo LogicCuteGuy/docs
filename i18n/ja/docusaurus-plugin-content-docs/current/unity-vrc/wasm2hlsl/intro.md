@@ -4,11 +4,15 @@ sidebar_position: 1
 
 # WASM2HLSL
 
-> ドキュメントバージョン: **0.2.4** · [リリース](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.4)
+> ドキュメントバージョン: **0.2.5** · [リリース](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.5)
 
 **WASM2HLSL for UdonSharp** (`com.logiccuteguy.wasm2hlsl`) は VRChat ワールド内で WebAssembly を GPU 上で実行します。`.wasm` ファイルをプロジェクトに置くと、エディターがそれを HLSL に変換します。UdonSharp の `WasmGpuRunner` がエクスポート関数をレンダーテクスチャの各ピクセルで一度ずつ実行し、結果を Udon に読み戻します。
 
 カーネルは手書きの HLSL ではなく **Rust、C/C++、Zig、AssemblyScript、TinyGo** で書けます。Udon は遅い（C# の約 1000 分の 1 の速度）ですが、同じロジックを数千ピクセル並列で回すピクセルシェーダーはそうではありません。
+
+## 0.2.5 の新機能
+
+- `.wasm` のインポート設定の **Bake from source**（エディタースクリプトからは `WasmImporter.Bake(path)`）で、各 export の `@size`・`@traps`・引数名・ドキュメントを `.meta` に保存します。Bake 済みの `.wasm` はソースなしでも同じようにインポートされるので、パッケージは `.wasm` だけを配布し `.rs` / `.c` のソースを含めずに済みます。ソースを変えたら再度 Bake してください。**Clear** でソースの読み込みに戻ります。[CHANGELOG.md](https://github.com/LogicCuteGuy/WASM2HLSL/blob/0.2.5/CHANGELOG.md) を参照。
 
 ## 0.2.4 の新機能
 
@@ -52,7 +56,7 @@ Importer version 9 で全 `.wasm` が一度再インポートされ、大きな 
 
 1. [LogicCuteGuy VPM リポジトリ](https://vpm.logiccuteguy.com/)を VCC/ALCOM に追加するか、`https://vpm.logiccuteguy.com/index.json` を手動で追加します。既に追加済みならリストを更新してください。
 2. Unity プロジェクトの **Manage Project** を開きます。
-3. **WASM2HLSL for UdonSharp** (`com.logiccuteguy.wasm2hlsl`) を見つけて **0.2.4** を追加します。
+3. **WASM2HLSL for UdonSharp** (`com.logiccuteguy.wasm2hlsl`) を見つけて **0.2.5** を追加します。
 4. プロジェクトを Unity で開き、パッケージのインポートを待ちます。
 
 ### Unity Package Manager / 手動
@@ -60,10 +64,10 @@ Importer version 9 で全 `.wasm` が一度再インポートされ、大きな 
 **Window > Package Manager > + > Add package from git URL** で次を入力します。
 
 ```text
-https://github.com/LogicCuteGuy/WASM2HLSL.git#0.2.4
+https://github.com/LogicCuteGuy/WASM2HLSL.git#0.2.5
 ```
 
-または tag 付きリポジトリを `Packages/com.logiccuteguy.wasm2hlsl` に置くか、[リリース](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.4)から名前付き `com.logiccuteguy.wasm2hlsl-0.2.4.zip` をそのフォルダーに展開します（`package.json` がルートにあること）。GitHub が自動生成する **Source code (zip)** は使わないでください。
+または tag 付きリポジトリを `Packages/com.logiccuteguy.wasm2hlsl` に置くか、[リリース](https://github.com/LogicCuteGuy/WASM2HLSL/releases/tag/0.2.5)から名前付き `com.logiccuteguy.wasm2hlsl-0.2.5.zip` をそのフォルダーに展開します（`package.json` がルートにあること）。GitHub が自動生成する **Source code (zip)** は使わないでください。
 
 重複を避けるため project ごとに方法を一つだけ選びます。
 

@@ -67,6 +67,8 @@ public void OnWasmComplete() { Debug.Log(runner.resultFunction + ": " + runner.r
 
 リリース wasm は関数名を保持しますがパラメーター名は落とすため、`.wasm` の隣のソース（そのフォルダーと `src/`。必要なら `.wasm` のインポート設定で **Source Path** を変更）から読み取ります。プロジェクト内のソースが変わると `.wasm` は再インポートされます。認識されるエクスポート:
 
+ソースなしで `.wasm` を配布するには（0.2.5 以降）、インポート設定の **Bake from source** を押すか、エディタースクリプトから `WasmImporter.Bake(path)` を呼びます。サイズ・トラップ・引数名・ドキュメントが `.meta` に保存され、ソースの代わりに使われます。ソースを変えたら再度 Bake してください。**Clear** でソースの読み込みに戻ります。
+
 | 言語 | エクスポート | 名前変更 |
 |---|---|---|
 | Rust | `pub extern "C" fn name(a: i32)` | `#[export_name = "x"]` |
