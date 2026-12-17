@@ -31,8 +31,7 @@ sidebar_position: 2
 ## ข้อจำกัดที่ทราบ {/* #known-limits */}
 
 - ขนาด sync เป็นค่าประมาณตามชนิดข้อมูล ไม่ใช่ byte จริงบนสาย
-- Player API อื่นนอกจาก `TeleportTo` (Immobilize, SetWalkSpeed, …) ไม่มีผลกับ puppet
-- `Physics.Raycast` จาก Udon ฝั่ง remote จะ query ฉากของคุณ และร่างของ puppet ไม่ได้อยู่ใน world ของตัวเอง
-- object ที่ spawn ด้วย `VRCInstantiate` จะไปอยู่ในฉากของคุณ (ตั้งแต่ 0.1.2 PlayerObject มีสำเนาของตัวเองในทุก world)
-- puppet spawn จาก `VRCObjectPool` ไม่ได้ ให้ใช้การ take ownership ของ object ใน pool แทน
+- puppet เดินด้วยความเร็วเดินเท่านั้น ความเร็ววิ่งและเดินข้างถูกเก็บไว้แต่ไม่ได้ใช้ Player API อื่นนอกจาก teleport และการเคลื่อนที่ (ขนาด avatar, เสียง, tag, …) ไม่มีผลกับ puppet
+- ร่างของ puppet ไม่ได้อยู่ใน world ของตัวเอง (ไม่มี collider ของผู้เล่นหรือ `OnPlayerTrigger` ที่นั่น) query physics แบบ `*All`/`Overlap` ใน world remote คืนได้สูงสุด 256 รายการ
+- การเปลี่ยนแปลงของ `VRCObjectPool` ส่งเป็นข้อความเล็กๆ ต่อ object หนึ่งชิ้น ส่วน VRChat จริงส่งสถานะของทั้ง pool
 - ระบบเข้าถึงส่วนภายในของ SDK ผ่าน reflection หลังอัปเดต SDK ให้รัน **Test Runner > EditMode > ClientSimNet.Tests** ก่อน

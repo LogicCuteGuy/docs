@@ -4,20 +4,22 @@ sidebar_position: 1
 
 # ClientSim Net
 
-> ドキュメントバージョン: **0.1.4** · [リリースノート](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.4)
+> ドキュメントバージョン: **0.1.5** · [リリースノート](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.5)
 
 **ClientSim Net**（`com.logiccuteguy.clientnetsim`）は、VRChat の ClientSim 向けマルチプレイヤーネットワークシミュレーターです。標準の ClientSim には遅延も `OnDeserialization` もなく、`Owner`/`Others` イベントはローカルで実行されます。そのため、ネットワークの不具合の多くはアップロードするまで見つかりません。ClientSim Net は 1 つの Unity エディターにリモートのパペットプレイヤーを追加し、Play モードでテストできるようにします。
 
 [![ネットワークの用途ごとに看板付きのステーションを置いたショーケースワールド](/img/clientsimnet/showcase.png)](/img/clientsimnet/showcase.png)
 
-## 0.1.4 の新機能
+## 0.1.5 の新機能
 
-他のプレイヤーの視点と操作に関する修正です。
+リモートプレイヤーの Udon が、VRChat と同じように自分のクライアント上でより多くのことを行えるようになりました。
 
-- **どの視点でもプレイヤーごとに体は 1 つ。** リモートプレイヤーの視点で、名前付きカプセルに ClientSim のアバターが重なって表示されなくなり、そのプレイヤー自身の体がカメラの前に出なくなりました。三人称では自分のカプセルが表示されます。
-- **視点を切り替えてもピックアップを持ったまま。** 操作中のプレイヤーがピックアップを持っているときに POV を切り替えると、落とさずに持ち続けます（その Udon には `OnDrop` の後に `OnPickup` が届きます）。
-- **同期ピックアップが他のワールドで暴れない。** `VRCObjectSync` オブジェクトの他プレイヤーのワールドのコピーは、同期オブジェクトに追従している間 kinematic になり、物理演算が同期とぶつからなくなりました。操作中のプレイヤーが所有するオブジェクトには物理演算が戻ります。
-- 各プレイヤーのワールドに、あなたの PlayerObject の古い余分なコピーが残らなくなりました。
+- **物理クエリはそのプレイヤーのワールドを対象にします。** リモートプレイヤーの Udon が呼ぶ `Physics.Raycast`、`Linecast`、`SphereCast`/`CapsuleCast`/`BoxCast`、`Overlap*`、`Check*`、`*All`/`*NonAlloc` は、あなたのシーンではなくそのプレイヤーのワールドのコピーに当たります（`*All` と `Overlap` は最大 256 件）。
+- **`VRCInstantiate` は呼び出したプレイヤーのワールドに生成します。** リモートプレイヤーが生成したオブジェクトはそのワールドに置かれ、別の人の視点では表示されません。他のプレイヤーを操作中にあなたが生成したものは、あなたのワールドに残ります。
+- **パペットが移動系の呼び出しに従います。** パペット自身の Udon から `Immobilize`、歩行/走行/横移動の速度、ジャンプ力、重力の強さを設定でき、`SetVelocity`/`GetVelocity` も動作します。初期値はあなたの値です。
+- **オブジェクトプールが同期します。** プールの所有者（あなたまたはパペット）の `VRCObjectPool.TryToSpawn`/`Return` がすべてのクライアントに届き、後から参加したプレイヤーにはプールの状態が送られます。所有者以外の生成は VRChat と同じく拒否されます。
+
+0.1.4: どの視点でもプレイヤーごとに体は 1 つ。視点を切り替えても操作中のプレイヤーはピックアップを持ったまま。他のワールドの同期ピックアップのコピーは同期に追従する間 kinematic になります。
 
 0.1.3: 修正: パペット自身の Udon が `VRCPlayerApi.Immobilize` を呼んでも（ラウンド開始時の固定など）例外が出なくなりました。ClientSim はローカル以外のプレイヤーに対して例外を投げるため、そのパペットの UdonBehaviour が停止し、その後に送るものをテストできませんでした。現在は他の Player API と同じく、パペットのワールドのコピーでは何もしません。
 
@@ -52,7 +54,7 @@ MIT。
 
 1. VCC/ALCOM に [LogicCuteGuy の VPM リポジトリを追加](https://vpm.logiccuteguy.com/)するか、`https://vpm.logiccuteguy.com/index.json` を手動で追加します。追加済みの場合はリストを更新します。
 2. Unity プロジェクトの **Manage Project** を開きます。
-3. **ClientSim Net**（`com.logiccuteguy.clientnetsim`）を探して **0.1.4** を追加します。
+3. **ClientSim Net**（`com.logiccuteguy.clientnetsim`）を探して **0.1.5** を追加します。
 4. Unity でプロジェクトを開き、パッケージのインポートを待ちます。
 
 ### Unity Package Manager / 手動
@@ -60,10 +62,10 @@ MIT。
 **Window > Package Manager > + > Add package from git URL** に次を入力します。
 
 ```text
-https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.4
+https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.5
 ```
 
-コピーの重複を避けるため、**インストール方法はプロジェクトごとに 1 つ**にしてください。GitHub が自動生成する **Source code (zip)** は使わず、リリースの `com.logiccuteguy.clientnetsim-0.1.4.zip` を使います。
+コピーの重複を避けるため、**インストール方法はプロジェクトごとに 1 つ**にしてください。GitHub が自動生成する **Source code (zip)** は使わず、リリースの `com.logiccuteguy.clientnetsim-0.1.5.zip` を使います。
 
 ## クイックスタート
 

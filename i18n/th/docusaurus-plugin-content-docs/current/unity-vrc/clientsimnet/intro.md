@@ -4,20 +4,22 @@ sidebar_position: 1
 
 # ClientSim Net
 
-> เวอร์ชันเอกสาร: **0.1.4** · [บันทึกประจำรุ่น](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.4)
+> เวอร์ชันเอกสาร: **0.1.5** · [บันทึกประจำรุ่น](https://github.com/LogicCuteGuy/ClientSimNet/releases/tag/0.1.5)
 
 **ClientSim Net** (`com.logiccuteguy.clientnetsim`) คือตัวจำลอง network แบบหลายผู้เล่นสำหรับ ClientSim ของ VRChat ClientSim เดิมไม่มี latency ไม่มี `OnDeserialization` และรัน event แบบ `Owner`/`Others` บนเครื่องตัวเอง บั๊ก networking ส่วนใหญ่จึงซ่อนอยู่จนกว่าจะ upload ClientSim Net เพิ่มผู้เล่น remote แบบหุ่น (puppet) เข้ามาใน Unity editor ตัวเดียว ให้ทดสอบใน Play mode ได้
 
 [![world ตัวอย่างที่มีสถานีพร้อมป้ายหนึ่งจุดต่อหนึ่งกรณีใช้งาน networking](/img/clientsimnet/showcase.png)](/img/clientsimnet/showcase.png)
 
-## สิ่งใหม่ใน 0.1.4
+## สิ่งใหม่ใน 0.1.5
 
-แก้การดูและควบคุมผู้เล่นคนอื่น:
+Udon ของผู้เล่น remote ทำงานบน client ของตัวเองได้เหมือนใน VRChat มากขึ้น:
 
-- **ผู้เล่นหนึ่งคนมีตัวเดียวในทุกมุมมอง** เมื่อดูเป็นผู้เล่น remote จะไม่มี avatar ของ ClientSim ซ้อนกับ capsule ติดชื่ออีก และตัวของผู้เล่นนั้นเองไม่บังหน้ากล้องแล้ว capsule ของตัวเองแสดงในมุมบุคคลที่สาม
-- **สลับมุมมองแล้ว pickup ยังอยู่ในมือ** ถ้าผู้เล่นที่คุณควบคุมถือ pickup อยู่แล้วคุณสลับ POV เขาจะยังถือไว้ (Udon ของเขาได้ `OnDrop` แล้วตามด้วย `OnPickup`) แทนที่จะทำหล่น
-- **pickup ที่ sync ไม่กระตุกใน world อื่น** สำเนาของวัตถุ `VRCObjectSync` ใน world ของผู้เล่นคนอื่นเป็น kinematic ระหว่างที่ตามวัตถุที่ sync อยู่ physics จึงไม่ตีกับการ sync อีก ผู้เล่นที่คุณควบคุมได้ physics คืนบนวัตถุที่เขาเป็นเจ้าของ
-- world ของผู้เล่นแต่ละคนไม่มีสำเนา PlayerObject ของคุณที่ค้างเกินมาอีก
+- **query physics ใช้ world ของเขา** `Physics.Raycast`, `Linecast`, `SphereCast`/`CapsuleCast`/`BoxCast`, `Overlap*`, `Check*` และแบบ `*All`/`*NonAlloc` ที่ Udon ของผู้เล่น remote เรียก จะชนสำเนา world ของผู้เล่นนั้น ไม่ใช่ฉากของคุณ (`*All` และ `Overlap` คืนได้สูงสุด 256 รายการ)
+- **`VRCInstantiate` spawn ลง world ของคนที่เรียก** object ที่ผู้เล่น remote spawn จะอยู่ใน world ของเขา (ซ่อนเมื่อคุณดูเป็นคนอื่น) ส่วนของคุณจะอยู่กับ world ของคุณระหว่างที่คุณควบคุมผู้เล่นคนอื่น
+- **puppet ทำตามคำสั่งการเคลื่อนที่** Udon ของ puppet เอง `Immobilize` ได้ และตั้งความเร็วเดิน/วิ่ง/เดินข้าง แรงกระโดด และความแรงของแรงโน้มถ่วงได้ `SetVelocity`/`GetVelocity` ใช้ได้ด้วย ค่าเริ่มต้นของ puppet คือค่าของคุณ
+- **object pool sync แล้ว** `VRCObjectPool.TryToSpawn`/`Return` โดยเจ้าของ pool (คุณหรือ puppet) ไปถึงทุก client และคนที่เข้าทีหลังจะได้สถานะของ pool ส่วนการ spawn โดยคนที่ไม่ใช่เจ้าของจะถูกปฏิเสธเหมือนใน VRChat
+
+0.1.4: ผู้เล่นหนึ่งคนมีตัวเดียวในทุกมุมมอง สลับมุมมองแล้ว pickup ยังอยู่ในมือของผู้เล่นที่ควบคุม และสำเนา pickup ที่ sync ใน world อื่นเป็น kinematic ระหว่างที่ตามการ sync
 
 0.1.3: แก้ไข: เมื่อ Udon ของ puppet เรียก `VRCPlayerApi.Immobilize` กับตัวเอง (เช่นตอนตรึงผู้เล่นตอนเริ่มรอบ) จะไม่เกิด exception อีกแล้ว เดิม ClientSim โยน exception กับผู้เล่นที่ไม่ใช่ local ทำให้ UdonBehaviour ของ puppet นั้นหยุดทำงานถาวร และทดสอบสิ่งที่มันส่งหลังจากนั้นไม่ได้ ตอนนี้คำสั่งนี้ไม่ทำอะไรบนสำเนา world ของ puppet เหมือน Player API อื่น
 
@@ -52,7 +54,7 @@ MIT
 
 1. [เพิ่ม repository VPM ของ LogicCuteGuy](https://vpm.logiccuteguy.com/) เข้า VCC/ALCOM หรือเพิ่ม `https://vpm.logiccuteguy.com/index.json` เอง ถ้าเพิ่มไว้แล้วให้ refresh รายการ
 2. เปิด **Manage Project** ของโปรเจกต์ Unity
-3. หา **ClientSim Net** (`com.logiccuteguy.clientnetsim`) แล้วเพิ่ม **0.1.4**
+3. หา **ClientSim Net** (`com.logiccuteguy.clientnetsim`) แล้วเพิ่ม **0.1.5**
 4. เปิดโปรเจกต์ใน Unity และรอให้ import แพ็กเกจ
 
 ### Unity Package Manager / ติดตั้งเอง
@@ -60,10 +62,10 @@ MIT
 ใน **Window > Package Manager > + > Add package from git URL** ให้ใส่:
 
 ```text
-https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.4
+https://github.com/LogicCuteGuy/ClientSimNet.git#0.1.5
 ```
 
-เลือก**วิธีติดตั้งเพียงวิธีเดียวต่อโปรเจกต์** เพื่อไม่ให้มีสำเนาซ้ำ ห้ามใช้ **Source code (zip)** อัตโนมัติของ GitHub ให้ใช้ไฟล์ `com.logiccuteguy.clientnetsim-0.1.4.zip` จาก release
+เลือก**วิธีติดตั้งเพียงวิธีเดียวต่อโปรเจกต์** เพื่อไม่ให้มีสำเนาซ้ำ ห้ามใช้ **Source code (zip)** อัตโนมัติของ GitHub ให้ใช้ไฟล์ `com.logiccuteguy.clientnetsim-0.1.5.zip` จาก release
 
 ## เริ่มต้นใช้งาน
 

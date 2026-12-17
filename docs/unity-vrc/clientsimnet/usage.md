@@ -31,8 +31,7 @@ Run the [test scenarios](./scenarios.md) that apply to your feature.
 ## Known limits
 
 - Sync sizes are an estimate per type, not real wire bytes.
-- Player APIs other than `TeleportTo` (Immobilize, SetWalkSpeed, …) on a puppet do nothing.
-- Remote Udon `Physics.Raycast` queries your scene; the puppet's body is not in its own world.
-- `VRCInstantiate` spawns land in your scene. (PlayerObjects get their own copy in every world since 0.1.2.)
-- No `VRCObjectPool` spawning by puppets: take ownership of the pool object instead.
+- Puppets walk at their walk speed only: run and strafe speeds are stored but not used. Player APIs other than teleport and locomotion (avatar scaling, voice, tags, …) on a puppet do nothing.
+- The puppet's body is not in its own world: no player collider or `OnPlayerTrigger` there. `*All`/`Overlap` physics queries in a remote world return at most 256 hits.
+- `VRCObjectPool` changes travel as one small message per object; real VRChat sends the whole pool state.
 - SDK internals are reached by reflection. After an SDK update, run **Test Runner > EditMode > ClientSimNet.Tests** first.
